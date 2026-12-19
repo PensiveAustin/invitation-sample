@@ -8,6 +8,7 @@ background-image:radial-gradient(rgba(53,51,47,.035) 1px,transparent 1px);backgr
 padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
 body.locked{overflow:hidden;height:100%}
 :focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none} /* script-only focus targets (hero, thank-you box) must not draw a frame */
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 .small{font:500 .78rem/1.5 var(--sans);letter-spacing:.06em}

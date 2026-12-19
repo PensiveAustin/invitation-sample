@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Private event: nothing is meant to be indexed. This file is NOT access control; the admin page is protected by login.

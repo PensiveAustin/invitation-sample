@@ -1,0 +1,45 @@
+/* Envelope intro: static layout of the PNG layers. Motion is in envelope-anim.css.
+   Everything is positioned in "frame units" (u): the closed-envelope PNG is 354 x 246 u. */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+#intro{overflow:hidden}
+.stage{position:relative;display:grid;place-items:center;width:100%;height:100%;perspective:1100px}
+.env{--w:min(84vw,460px,62vh);--u:calc(var(--w)/354);--fs:1.3;--pan:0;
+  position:relative;width:var(--w);height:calc(var(--u)*246);
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.rig{position:absolute;inset:0}
+.l{position:absolute;display:block;max-width:none;margin:0;padding:0;border:0;background:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.l-seal img{width:100%;height:100%;display:block;-webkit-user-drag:none}
+img.l-closed,img.l-body,img.l-flap{display:block;-webkit-user-drag:none}
+
+/* Idle state = the supplied closed envelope with the separate wax seal sitting on top of it. */
+.l-closed{left:0;top:0;width:calc(var(--u)*354);height:calc(var(--u)*246);transform-origin:50% calc(var(--u)*235);z-index:1}
+.l-body{left:calc(var(--u)*-4.3);top:calc(var(--u)*71.2);width:calc(var(--u)*362.5);height:calc(var(--u)*177.2);
+  transform-origin:50% calc(var(--u)*163.8);opacity:0;z-index:4}
+.l-flap{left:calc(var(--u)*-6.4);top:calc(var(--u)*68.95);width:calc(var(--u)*368.7);height:calc(var(--u)*113.3);
+  transform-origin:50% calc(var(--u)*15.45);opacity:0;z-index:6;backface-visibility:visible}
+/* The card travels inside a window clipped at the envelope's bottom edge, so it starts hidden inside the pocket. */
+.l-cardwin{left:calc(var(--u)*-300);top:calc(var(--u)*-700);width:calc(var(--u)*954);height:calc(var(--u)*1600);
+  clip-path:inset(0 0 calc(var(--u)*665) 0);z-index:3;visibility:hidden}
+.l-card{position:absolute;left:calc(var(--u)*324);top:calc(var(--u)*830);width:calc(var(--u)*306);height:calc(var(--u)*306);will-change:transform}
+.l-card img{display:block;width:100%;height:100%;-webkit-user-drag:none;
+  /* trims the grey cut-out fringe on the card PNG's left/right edges (file itself is untouched) */
+  clip-path:inset(0 7.4% 0 5.4%)}
+.l-seal{width:calc(var(--u)*73.7);height:calc(var(--u)*73.7);left:calc(var(--u)*137.15);top:calc(var(--u)*100.65);z-index:8;
+  pointer-events:auto;cursor:pointer;border-radius:50%;transition:transform .2s var(--ease),filter .2s}
+.env:not(.play) .l-seal:hover{transform:scale(1.06)}
+.env:not(.play) .l-seal:active{transform:scale(.94)}
+.l-seal:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.l-seal img{pointer-events:none}
+.env.play{cursor:default}.env.play .l-seal{pointer-events:none;transition:none}
+.env.play .l-cardwin{visibility:visible}
+.l-closed,.l-body,.l-flap,.l-card,.l-seal,.rig{will-change:transform,opacity}
+
+.hint{position:absolute;left:50%;top:calc(100% + 28px);transform:translateX(-50%);width:max-content;max-width:90vw;margin:0;
+  font-style:italic;font-size:1.25rem;color:var(--olive);transition:opacity .35s;text-align:center}
+.env.play .hint{opacity:0}
+.skip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--char);opacity:.75;padding:12px 16px;cursor:pointer}
+.skip:hover{opacity:1}.skip:focus-visible{outline:2px solid var(--olive);outline-offset:2px;opacity:1}
+
+@media (max-height:430px){.hint{display:none}}

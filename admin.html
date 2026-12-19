@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guest list: administrator</title>
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/polish.css"><link rel="stylesheet" href="css/admin.css"></head>
+<body><main class="adm">
+<p class="demo" id="demoBar" hidden><span><b>Demo mode.</b> Sample guests, saved only in this browser. Replies sent on the invitation page appear here.</span><button class="btn small ghost" id="demoReset" type="button">Reset sample data</button></p>
+<section id="setup" hidden><h1>Not connected</h1><p>Add your Supabase URL and anon key to <code>js/env.js</code>, then reload. Full steps are in <code>SETUP.md</code>.</p></section>
+<section id="login" class="card2" hidden>
+  <h1>Administrator</h1>
+  <form id="lf" class="card2" style="margin:0" novalidate>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required style="width:100%">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required style="width:100%">
+    <p class="err" id="lerr" role="alert"></p>
+    <button class="btn small" id="lbtn" type="submit">Sign in</button>
+  </form>
+</section>
+<section id="app" hidden>
+  <div class="top"><h1>Guest list</h1><div class="act" style="margin:0"><button class="btn small ghost" id="exp">Export CSV</button><button class="btn small ghost" id="out">Sign out</button></div></div>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search name or code" aria-label="Search guests">
+    <fieldset id="flt"><legend class="small" style="position:absolute;left:-9999px">Filter by status</legend>
+      <label class="pick"><input type="radio" name="fl" value="all" checked><span>All</span></label>
+      <label class="pick"><input type="radio" name="fl" value="yes"><span>Attending</span></label>
+      <label class="pick"><input type="radio" name="fl" value="no"><span>Declined</span></label>
+      <label class="pick"><input type="radio" name="fl" value="pending"><span>Pending</span></label></fieldset>
+    <button class="btn small" id="add" style="margin-left:auto">Add guest</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Guest</th><th>Code</th><th>Up to</th><th>Status</th><th>Attending</th><th>Meal</th><th>Dietary</th><th>Message</th><th></th></tr></thead><tbody id="tb"></tbody></table><p class="empty" id="empty" hidden>No guests match. Add a guest to create their invitation code.</p></div>
+  <p class="small" style="margin-top:14px">CSV exports contain guest details. Store them securely and delete them when you no longer need them. The export leaves out invitation codes.</p>
+</section>
+<dialog id="gd"><form id="gf" method="dialog" style="display:grid;gap:14px" novalidate>
+  <h2 id="gt" style="font-size:1.8rem"></h2>
+  <label>Full name<input id="gname" maxlength="120" required></label>
+  <label>Most guests allowed<input id="gmax" type="number" min="1" max="10" value="1"></label>
+  <label>Invitation code<span style="display:flex;gap:8px"><input id="gcode" maxlength="8" style="flex:1;text-transform:uppercase"><button type="button" class="btn small ghost" id="regen">New code</button></span></label>
+  <label>Code expires (optional)<input id="gexp" type="date"></label>
+  <fieldset><legend class="small">RSVP status</legend>
+    <label class="pick"><input type="radio" name="gs" value="pending" checked><span>Pending</span></label>
+    <label class="pick"><input type="radio" name="gs" value="yes"><span>Attending</span></label>
+    <label class="pick"><input type="radio" name="gs" value="no"><span>Declined</span></label></fieldset>
+  <label>Number attending<input id="gparty" type="number" min="1" max="10" value="1"></label>
+  <p class="err" id="gerr" role="alert"></p>
+  <div class="act" style="margin:0"><button class="btn small" id="gsave" type="submit">Save</button><button class="btn small ghost" type="button" id="gcancel">Cancel</button></div>
+</form></dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/env.js"></script><script src="js/demo-data.js"></script><script src="js/admin.js"></script><script src="js/demo-notice.js"></script>
+</body></html>

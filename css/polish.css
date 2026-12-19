@@ -52,3 +52,19 @@ dialog[open]{animation:p-pop .45s var(--out)}dialog::backdrop{animation:p-fade .
 @keyframes p-rise-s{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
 @keyframes p-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover,.figs figure:hover{transform:none}}
+
+/* ---- hero depth: arched portrait, offset gold frame, cream backdrop ---- */
+.hero{position:relative;isolation:isolate}
+.hero .names{font-size:clamp(3.8rem,19vw,10.5rem)}
+.hero .names em{margin-top:.06em}
+.hero .date{font-family:var(--serif,"Cormorant Garamond",Georgia,serif);font-size:1.45rem;letter-spacing:.01em;line-height:1.2;color:var(--olive)}
+.hero .photo{border-radius:999px 999px 0 0;outline:1px solid var(--gold);outline-offset:10px;box-shadow:0 30px 60px -28px rgba(65,70,56,.45)}
+.hero .photo img{animation:h-settle 2.4s var(--out,ease-out) backwards}
+@keyframes h-settle{from{transform:scale(1.09)}to{transform:none}}
+@media(max-width:859px){.hero .photo{margin:14px 12px 0;aspect-ratio:4/5;min-height:0}.hero .photo{order:-1}}
+@media(min-width:860px){
+  .hero::before{content:"";position:absolute;z-index:-1;right:0;top:5%;bottom:3%;width:47%;
+    background:radial-gradient(120% 80% at 50% 0,var(--cream),rgba(237,229,215,.35));border-radius:999px 999px 0 0}
+  .hero .photo{margin:0 9%;max-height:78vh}
+}
+@media(prefers-reduced-motion:reduce){.hero .photo img{animation:none}}

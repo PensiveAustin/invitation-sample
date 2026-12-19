@@ -13,7 +13,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; frame-src https://www.google.com; base-uri 'none'; form-action 'self'">
 <meta name="claude:search" content="An interactive wedding invitation website. Visitors open a wax-sealed paper envelope, then scroll through the couple’s story, countdown, schedule, venue, dress code swatches, photo gallery and an RSVP form. Styled like letterpress stationery in ivory, olive and sage. Demo content is fictional.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/polish.css"><link rel="stylesheet" href="css/editorial.css">
 <link rel="stylesheet" href="css/envelope.css">
 <link rel="stylesheet" href="css/envelope-anim.css">
 <link rel="preload" as="image" href="images/envelope/01-envelope-closed.webp">
@@ -64,13 +64,28 @@
 </header>
 
 <section class="story" id="story"><div class="wrap">
-  <div class="sleft"><h2>How it began</h2><figure class="arch"><img src="images/photos/moment-3.webp" width="508" height="508" loading="lazy" decoding="async" alt="Julian kissing Eleanor's forehead"></figure></div>
-  <div class="tl">
-    <article><time>Rainy season 2018</time><h3>A borrowed umbrella</h3><p>Caught in the same downpour outside a bookshop on the Maharlika Highway, they shared one umbrella all the way to the Poblacion and never quite returned it.</p></article>
-    <article><time>Early 2020</time><h3>Letters across the sea</h3><p>Months apart, she in Manila and he overseas, they wrote by hand every week. The envelopes piled up; so did the certainty.</p></article>
-    <article><time>Dry season 2023</time><h3>One shared address</h3><p>Two sets of keys, one crowded kitchen, and a very opinionated herb garden on the windowsill.</p></article>
-    <article><time>December 2026</time><h3>The question</h3><p>Under the Christmas lanterns, on the same street where the umbrella was shared, he asked. She said yes before he finished.</p></article>
-  </div>
+  <header class="shead"><h2>How it began</h2></header>
+
+  <article class="chap c1">
+    <figure class="cf"><img src="images/photos/moment-1.webp" width="508" height="508" loading="lazy" decoding="async" alt="Eleanor and Julian looking at each other"></figure>
+    <div class="ct"><span class="yr" aria-hidden="true">2018</span><time>Rainy season 2018</time><h3>A borrowed umbrella</h3><p>Caught in the same downpour outside a bookshop on the Maharlika Highway, they shared one umbrella all the way to the Poblacion and never quite returned it.</p></div>
+  </article>
+
+  <article class="chap c2">
+    <div class="ct"><span class="yr" aria-hidden="true">2020</span><time>Early 2020</time><h3>Letters across the sea</h3><p>Months apart, she in Manila and he overseas, they wrote by hand every week. The envelopes piled up; so did the certainty.</p></div>
+    <figure class="cf a"><img src="images/photos/moment-2.webp" width="504" height="508" loading="lazy" decoding="async" alt="Eleanor and Julian walking together"></figure>
+    <figure class="cf b"><img src="images/photos/moment-5.webp" width="504" height="508" loading="lazy" decoding="async" alt="Julian dipping Eleanor in a dance"></figure>
+  </article>
+
+  <article class="chap c3">
+    <figure class="cf"><img src="images/photos/moment-4.webp" width="508" height="508" loading="lazy" decoding="async" alt="Eleanor laughing, hand over her mouth, as Julian leans in"></figure>
+    <div class="ct"><span class="yr" aria-hidden="true">2023</span><time>Dry season 2023</time><h3>One shared address</h3><p>Two sets of keys, one crowded kitchen, and a very opinionated herb garden on the windowsill.</p></div>
+  </article>
+
+  <article class="chap c4">
+    <div class="ct"><span class="yr" aria-hidden="true">2026</span><time>December 2026</time><h3>The question</h3><p>Under the Christmas lanterns, on the same street where the umbrella was shared, he asked. She said yes before he finished.</p></div>
+    <figure class="cf"><img src="images/photos/moment-3.webp" width="508" height="508" loading="lazy" decoding="async" alt="Julian kissing Eleanor's forehead"></figure>
+  </article>
 </div></section>
 
 <section class="count"><div class="wrap">
@@ -102,14 +117,14 @@
   <div class="act"><button class="btn small" id="ics">Add to calendar</button><a class="btn small ghost" id="gcal" target="_blank" rel="noopener">Google Calendar</a><button class="btn small ghost" id="printBtn">Print invitation</button></div>
 </div></section>
 
-<section class="wrap venue" id="venue">
+<section class="venuesec"><div class="wrap venue" id="venue">
   <figure class="vphoto"><img src="images/photos/venue.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The venue at golden hour: a glass-fronted hall with chandeliers, a rose-covered arch and rows of white chairs on the lawn"><figcaption class="small" data-k="venue"></figcaption></figure>
   <div><h2>Finding us</h2>
     <address><span data-k="venue"></span><br><span data-k="address"></span></address>
     <ul><li>Parking is available on site; carpooling is encouraged.</li><li>Shuttles will run between the venue and the guest hotel after the reception.</li><li>If it rains, the ceremony moves indoors.</li></ul>
     <div class="act"><a class="btn small" id="dirLink" target="_blank" rel="noopener">Get directions</a><a class="btn small ghost" id="mapLink" target="_blank" rel="noopener">Open in maps</a><a class="btn small ghost" id="wazeLink" target="_blank" rel="noopener">Waze</a><button class="btn small ghost" id="distBtn" type="button">Show my location</button><button class="btn small ghost" id="simBtn" type="button">Demo: pretend I am nearby</button><button class="btn small ghost" id="resetBtn" type="button" hidden>Back to venue</button><button class="btn small ghost" id="copyAddr">Copy address</button></div><p class="small" id="distMsg" role="status" aria-live="polite"></p><p class="small" id="copyMsg" role="status"></p></div>
-  <div class="photo mapbox"><iframe id="venueMap" title="Google Map showing the wedding venue in San Jose City, Nueva Ecija" loading="lazy" allowfullscreen></iframe></div><iframe id="venueMapFallback" title="Map showing the wedding venue in San Jose City, Nueva Ecija" loading="lazy" hidden></iframe></div>
-</section>
+  <div class="photo mapbox"><iframe id="venueMap" title="Google Map showing the wedding venue in San Jose City, Nueva Ecija" loading="lazy" allowfullscreen></iframe></div><iframe id="venueMapFallback" title="Map showing the wedding venue in San Jose City, Nueva Ecija" loading="lazy" hidden></iframe>
+</div></section>
 
 <section class="dress" id="dress"><div class="wrap">
   <h2>What to wear</h2>

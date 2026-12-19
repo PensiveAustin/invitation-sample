@@ -40,7 +40,7 @@ tick();setInterval(tick,1000);
 /* Gallery + lightbox */
 const gal=$("gal"),lb=$("lb");
 CONFIG.gallery.forEach((g,i)=>{const b=document.createElement("button");b.className="g"+(i+1);b.setAttribute("aria-label","Open photograph: "+g.cap);
-  b.innerHTML='<div class="in" style="background:linear-gradient(150deg,'+(g.tone||"#A3A58C")+',#414638)">'+(g.src?'<img loading="lazy" alt="'+g.cap+'" src="'+g.src+'">':"")+"</div>";
+  b.innerHTML='<div class="in" style="background:linear-gradient(150deg,'+(g.tone||"#A3A58C")+',#414638)">'+(g.src?'<img loading="lazy" alt="'+g.cap+'" src="'+g.src+'">':"")+'</div><span class="cap">'+g.cap+"</span>";
   b.onclick=()=>{$("lbimg").style.background="linear-gradient(150deg,"+(g.tone||"#A3A58C")+",#414638)";
     $("lbimg").innerHTML=g.src?'<img alt="'+g.cap+'" src="'+g.src+'">':"";$("lbcap").textContent=g.cap;lb.showModal()};
   gal.appendChild(b)});

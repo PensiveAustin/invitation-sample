@@ -236,3 +236,29 @@ h2{letter-spacing:-.018em;line-height:.95;font-weight:400}
     .details .sched li{animation:e-fade linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
   }
 }
+
+/* ---------- STORY, after dark: a night room lit from within ---------- */
+.story{isolation:isolate;position:relative;color:var(--ivory);
+  background:
+    radial-gradient(70% 34% at 50% 0%,rgba(205,183,143,.30),transparent 72%),
+    radial-gradient(42% 24% at 92% 34%,rgba(214,184,126,.18),transparent 70%),
+    radial-gradient(46% 26% at 6% 66%,rgba(163,165,140,.18),transparent 70%),
+    radial-gradient(60% 26% at 60% 100%,rgba(205,183,143,.24),transparent 72%),
+    linear-gradient(#202219,#13140e)}
+.story .shead h2,.chap h3{color:var(--ivory)}
+.chap .yr{color:rgba(205,183,143,.2)}
+.chap time{color:var(--gl)}
+.chap p{color:rgba(247,243,234,.84)}
+.chap{position:relative}
+.chap::before{content:"";position:absolute;z-index:-1;width:78%;aspect-ratio:1;top:50%;transform:translateY(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(224,196,140,.26),rgba(224,196,140,.08) 55%,transparent)}
+.c1::before{left:-14%}
+.c2::before{left:34%}
+.c3::before{left:11%}
+.c3 .cf{outline-color:rgba(181,154,112,.7)}
+.c2 .cf.b{border-color:#1c1d15}
+.chap .cf{background:#2b2d22;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.c4{background:rgba(247,243,234,.045);outline:1px solid rgba(181,154,112,.5);outline-offset:-1px}
+.c4::before{display:none}
+.c4 .cf{background:#2b2d22}
+.story{overflow:clip}

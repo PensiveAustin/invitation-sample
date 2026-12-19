@@ -62,9 +62,11 @@ dialog[open]{animation:p-pop .45s var(--out)}dialog::backdrop{animation:p-fade .
 .hero .photo img{animation:h-settle 2.4s var(--out,ease-out) backwards}
 @keyframes h-settle{from{transform:scale(1.09)}to{transform:none}}
 @media(max-width:859px){.hero .photo{margin:14px 12px 0;aspect-ratio:4/5;min-height:0}.hero .photo{order:-1}}
-@media(min-width:860px){
-  .hero::before{content:"";position:absolute;z-index:-1;right:0;top:5%;bottom:3%;width:47%;
-    background:radial-gradient(120% 80% at 50% 0,var(--cream),rgba(237,229,215,.35));border-radius:999px 999px 0 0}
-  .hero .photo{margin:0 9%;max-height:78vh}
-}
+@media(min-width:860px){.hero .photo{margin:0 9%;max-height:78vh}}
 @media(prefers-reduced-motion:reduce){.hero .photo img{animation:none}}
+
+/* ---- hero background: full-bleed floral wall, softened so the type stays readable ---- */
+.hero{max-width:none;padding-inline:max(24px,calc((100% - 1180px)/2 + 24px));
+  background:linear-gradient(90deg,rgba(247,243,234,.88),rgba(247,243,234,.5) 48%,rgba(247,243,234,0) 75%),
+    url("../images/photos/hero-bg.webp") center/cover no-repeat}
+@media(max-width:859px){.hero{background:linear-gradient(rgba(247,243,234,.55),rgba(247,243,234,.8)),url("../images/photos/hero-bg.webp") 30% center/cover no-repeat}}

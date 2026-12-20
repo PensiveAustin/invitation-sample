@@ -19,8 +19,9 @@
   </form>
 </section>
 <section id="app" hidden>
-  <div class="top"><h1>Guest list</h1><div class="act" style="margin:0"><button class="btn small ghost" id="exp">Export CSV</button><button class="btn small ghost" id="out">Sign out</button></div></div>
+  <div class="top"><div><p class="kick">Eleanor &amp; Julian · 18 September 2027</p><h1>Guest list</h1><p class="stamp" id="stamp" aria-live="polite"></p></div><div class="act" style="margin:0"><button class="btn small ghost" id="refresh" type="button">Refresh</button><button class="btn small ghost" id="exp">Export CSV</button><button class="btn small ghost" id="out">Sign out</button></div></div>
   <div class="stats" id="stats" aria-live="polite"></div>
+  <section class="dash" id="dash" aria-label="RSVP summary"></section>
   <div class="bar">
     <input id="q" type="search" placeholder="Search name or code" aria-label="Search guests">
     <fieldset id="flt"><legend class="small" style="position:absolute;left:-9999px">Filter by status</legend>

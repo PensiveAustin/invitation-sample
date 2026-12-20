@@ -6,8 +6,8 @@ const DEMO=!(E.SUPABASE_URL&&E.SUPABASE_ANON_KEY&&window.supabase),sb=DEMO?null:
 const demoLogin=()=>{$("em").value="admin@demo.example";$("pw").value="demo-password"};
 if(DEMO){$("demoBar").hidden=false;demoLogin();
   $("demoReset").onclick=()=>{if(!confirm("Reset the guest list back to the original sample data?"))return;DemoDB.reset();if(!$("app").hidden)load()}}
-let rows=[],editing=null;
-const show=id=>["setup","login","app"].forEach(x=>$(x).hidden=x!==id);
+let rows=[],editing=null,sig="";
+const show=id=>{sig="";["setup","login","app"].forEach(x=>$(x).hidden=x!==id)};
 const status=g=>!g.rsvp?"pending":g.rsvp.attending?"yes":"no";
 const LBL={yes:"Attending",no:"Declined",pending:"Pending"};
 // Authorisation is enforced by the database (RLS). This check only decides which screen to show.
@@ -26,17 +26,59 @@ $("lf").addEventListener("submit",async e=>{e.preventDefault();$("lerr").textCon
   if(error){$("lerr").textContent="Email or password is incorrect.";return}
   gate()});
 $("out").onclick=async()=>{if(DEMO){try{sessionStorage.removeItem("demoAdmin")}catch(_){}rows=[];demoLogin();show("login");return}await sb.auth.signOut();rows=[];show("login")};
+
+// ---- summary: animated counters, donut, bars and latest replies ----
+const REDUCE=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,fmt=n=>new Intl.NumberFormat().format(n);
+const entered=()=>{const t=$("tb");t.classList.add("enter");setTimeout(()=>t.classList.remove("enter"),1400);
+  $("stamp").textContent="Updated "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})};
+function countUp(el,to){if(REDUCE||!to){el.textContent=fmt(to);return}const t0=performance.now(),d=1200;
+  const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const ago=iso=>{const d=Math.round((Date.now()-new Date(iso))/864e5);return d<=0?"today":d===1?"yesterday":d+" days ago"};
+const pct=(n,t)=>t?Math.round(n/t*100):0;
+function paintSummary(all,yes,no,pend){
+  const people=yes.reduce((a,g)=>a+g.rsvp.party_size,0),cap=all.reduce((a,g)=>a+g.max_guests,0),replied=yes.length+no.length;
+  const meals={};yes.forEach(g=>{const m=g.rsvp.meal||"No meal chosen";meals[m]=(meals[m]||0)+1});
+  const diet=yes.filter(g=>g.rsvp.dietary).length;
+  const latest=all.filter(g=>g.rsvp&&g.rsvp.updated_at).sort((a,b)=>new Date(b.rsvp.updated_at)-new Date(a.rsvp.updated_at)).slice(0,4);
+  const key=JSON.stringify([all.length,yes.length,no.length,pend.length,people,cap,meals,diet,latest.map(g=>[g.id,g.rsvp.updated_at,g.rsvp.message])]);
+  if(key===sig)return;sig=key;
+  const cards=[["Invitations",all.length,"all",""],["Confirmed",yes.length,"yes",pct(yes.length,all.length)+"% of invitations"],["Declined",no.length,"no",pct(no.length,all.length)+"% of invitations"],["Pending",pend.length,"pending","awaiting a reply"],["Expected guests",people,"ppl","across "+yes.length+" replies"]];
+  $("stats").innerHTML=cards.map(([l,n,c,s],i)=>`<div class="sc sc-${c}" style="--i:${i}"><span class="sl">${l}</span><b data-n="${n}">0</b><small>${s||"&nbsp;"}</small></div>`).join("");
+  $("stats").querySelectorAll("b").forEach(b=>countUp(b,+b.dataset.n));
+  // donut
+  const R=54,C=2*Math.PI*R,segs=[["yes","Attending",yes.length],["no","Declined",no.length],["pending","Pending",pend.length]];
+  let off=0;const arcs=segs.map(([c,l,n],i)=>{const len=all.length?n/all.length*C:0,el=len?`<circle class="seg s-${c}" cx="70" cy="70" r="${R}" style="stroke-dasharray:${len.toFixed(2)} ${(C-len).toFixed(2)};stroke-dashoffset:${(-off).toFixed(2)};animation-delay:${(.15+i*.25).toFixed(2)}s"></circle>`:"";off+=len;return el}).join("");
+  const legend=segs.map(([c,l,n])=>`<li><i class="dot s-${c}"></i><span>${l}</span><b>${n}</b><em>${pct(n,all.length)}%</em></li>`).join("");
+  // meals
+  const mealRows=Object.entries(meals).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...mealRows.map(r=>r[1]));
+  const mealHtml=mealRows.length?mealRows.map(([m,n],i)=>`<li><div class="ml"><span>${esc(m)}</span><b>${n}</b></div><div class="trk"><i class="fill" style="width:${n/mx*100}%;animation-delay:${.2+i*.12}s"></i></div></li>`).join(""):'<li class="none">No meal choices yet.</li>';
+  const late=latest.length?latest.map((g,i)=>{const r=g.rsvp,s=status(g);return `<li style="--i:${i}"><span class="av av-${s}" aria-hidden="true">${esc(g.full_name.trim().charAt(0).toUpperCase())}</span><div><p class="who"><b>${esc(g.full_name)}</b><span class="tag t-${s}">${LBL[s]}</span><time>${ago(r.updated_at)}</time></p>${r.message?`<p class="msg">“${esc(r.message)}”</p>`:""}</div></li>`}).join(""):'<li class="none">Replies will appear here.</li>';
+  $("dash").innerHTML=`
+  <article class="pn p-donut"><h2>Who is coming</h2>
+    <div class="dn"><svg viewBox="0 0 140 140" role="img" aria-label="${yes.length} attending, ${no.length} declined, ${pend.length} pending"><circle class="trk0" cx="70" cy="70" r="${R}"></circle><g transform="rotate(-90 70 70)">${arcs}</g></svg>
+    <div class="mid"><b data-n="${pct(replied,all.length)}">0</b><span>% replied</span></div></div>
+    <ul class="lg">${legend}</ul></article>
+  <article class="pn p-head"><h2>Headcount</h2>
+    <p class="big"><b data-n="${people}">0</b><span>guests expected</span></p>
+    <div class="meter"><p><span>Seats taken</span><b>${people} of ${cap}</b></p><div class="trk"><i class="fill f-ppl" style="width:${pct(people,cap)}%"></i></div></div>
+    <div class="meter"><p><span>Replies received</span><b>${replied} of ${all.length}</b></p><div class="trk"><i class="fill f-rep" style="width:${pct(replied,all.length)}%;animation-delay:.2s"></i></div></div>
+    <p class="mini">Average party ${yes.length?(people/yes.length).toFixed(1):"0"} · ${diet} dietary note${diet===1?"":"s"}</p></article>
+  <article class="pn p-meal"><h2>Meal choices</h2><ul class="mb">${mealHtml}</ul></article>
+  <article class="pn p-late"><h2>Latest replies</h2><ul class="lt">${late}</ul></article>`;
+  $("dash").querySelectorAll("b[data-n]").forEach(b=>countUp(b,+b.dataset.n));
+}
+$("refresh").onclick=()=>{sig="";load()};
 async function load(){
-  if(DEMO){rows=DemoDB.all().map(g=>({...g}));render();return}
+  if(DEMO){rows=DemoDB.all().map(g=>({...g}));render();entered();return}
   const {data,error}=await sb.from("guests").select("*, rsvps(*)").order("full_name");
   if(error){$("tb").innerHTML="";$("empty").hidden=false;$("empty").textContent="Could not load guests. Check that you are signed in as an administrator.";return}
-  rows=data.map(g=>({...g,rsvp:Array.isArray(g.rsvps)?g.rsvps[0]:g.rsvps}));render()}
+  rows=data.map(g=>({...g,rsvp:Array.isArray(g.rsvps)?g.rsvps[0]:g.rsvps}));render();entered()}
 function render(){
   const q=$("q").value.trim().toLowerCase(),fl=document.querySelector('input[name=fl]:checked').value;
   const all=rows,list=all.filter(g=>(fl==="all"||status(g)===fl)&&(!q||g.full_name.toLowerCase().includes(q)||g.code.toLowerCase().includes(q)));
   const yes=all.filter(g=>status(g)==="yes"),no=all.filter(g=>status(g)==="no"),pend=all.filter(g=>status(g)==="pending");
-  $("stats").innerHTML=[["Invitations",all.length],["Confirmed",yes.length],["Declined",no.length],["Pending",pend.length],["Expected attendees",yes.reduce((a,g)=>a+g.rsvp.party_size,0)]].map(([l,n])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
-  $("tb").innerHTML=list.map(g=>{const r=g.rsvp,s=status(g);return `<tr><td>${esc(g.full_name)}</td><td><code>${esc(g.code)}</code>${g.expires_at&&new Date(g.expires_at)<new Date()?" (expired)":""}</td><td>${g.max_guests}</td><td><span class="tag t-${s}">${LBL[s]}</span></td><td>${r?r.party_size:""}</td><td>${esc(r?.meal)}</td><td>${esc(r?.dietary)}</td><td>${esc(r?.message)}</td><td class="row-act"><button data-e="${g.id}">Edit</button><button data-d="${g.id}">Remove</button></td></tr>`}).join("");
+  paintSummary(all,yes,no,pend);
+  $("tb").innerHTML=list.map((g,i)=>{const r=g.rsvp,s=status(g);return `<tr style="--i:${Math.min(i,16)}"><td>${esc(g.full_name)}</td><td><code>${esc(g.code)}</code>${g.expires_at&&new Date(g.expires_at)<new Date()?" (expired)":""}</td><td>${g.max_guests}</td><td><span class="tag t-${s}">${LBL[s]}</span></td><td>${r?r.party_size:""}</td><td>${esc(r?.meal)}</td><td>${esc(r?.dietary)}</td><td>${esc(r?.message)}</td><td class="row-act"><button data-e="${g.id}">Edit</button><button data-d="${g.id}">Remove</button></td></tr>`}).join("");
   $("empty").hidden=list.length>0;$("empty").textContent="No guests match. Add a guest to create their invitation code."}
 $("q").oninput=render;$("flt").onchange=render;
 $("tb").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
